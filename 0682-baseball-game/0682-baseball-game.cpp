@@ -1,30 +1,13 @@
 class Solution {
 public:
     int calPoints(vector<string>& ops) {
-        vector<int> scores;
-        int sum = 0;
-
-        // Use const string& to prevent unnecessary string copies
+        vector<int> s;
         for (const string& op : ops) {
-            if (op == "C") {
-                sum -= scores.back();
-                scores.pop_back();
-            } else if (op == "D") {
-                int new_score = scores.back() * 2;
-                sum += new_score;
-                scores.push_back(new_score);
-            } else if (op == "+") {
-                int n = scores.size();
-                int new_score = scores[n - 1] + scores[n - 2];
-                sum += new_score;
-                scores.push_back(new_score);
-            } else {
-                int new_score = stoi(op);
-                sum += new_score;
-                scores.push_back(new_score);
-            }
+            if (op == "C") s.pop_back();
+            else if (op == "D") s.push_back(s.back() * 2);
+            else if (op == "+") s.push_back(s.back() + s[s.size() - 2]);
+            else s.push_back(stoi(op));
         }
-
-        return sum;
+        return accumulate(s.begin(), s.end(), 0);
     }
 };
